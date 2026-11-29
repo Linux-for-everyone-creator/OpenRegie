@@ -11,9 +11,9 @@
 
 🇩🇪 [Deutsch](#deutsch) · 🇬🇧 [English](#english)
 
-![OpenRegie – das Regiepult (Pre-Alpha, Build 1.2.3) / the control room (pre-alpha, build 1.2.3)](docs/bildschirmfoto.png)
-*Pre-Alpha · Build 1.2.3 – das Regiepult mit „Stream starten“, Countdown, Live-Bild, Twitch-Titel und Shots /
-the control room with “start stream”, countdown, live picture, Twitch title and shots*
+![OpenRegie – das Regiepult (Pre-Alpha, Build 1.2.4) / the control room (pre-alpha, build 1.2.4)](docs/bildschirmfoto.png)
+*Pre-Alpha · Build 1.2.4 – das Regiepult mit „Autolive“ (an, rot), Countdown, Live-Bild, Twitch-Titel und Shots /
+the control room with “Autolive” (on, red), countdown, live picture, Twitch title and shots*
 
 ---
 

@@ -35,6 +35,7 @@ bleibt alles wie gewohnt: erst auswählen, dann „Einblenden“.
 - Der bisherige Echt-Uno-Test: weiter **28 von 28**.
 - Gut zu wissen: Laufen die Echt-Tests direkt hintereinander, bremst Overlays.uno kurz („zu viele
   Anfragen“). Nach ein, zwei Minuten Pause geht's wieder. Im normalen Betrieb passiert das nicht.
+- Frischer Screenshot im README – mit Autolive an (rot), als Pre-Alpha markiert.
 
 ## Build 1.2.3 – Live gehen mit einem Klick · 27.11.2026
 

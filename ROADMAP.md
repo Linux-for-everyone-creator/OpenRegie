@@ -143,7 +143,7 @@ Fehlerbericht: Countdown steht auf 00:00 und lässt sich nicht bedienen.
 - [x] Von Hand ausgeblendet bleibt ausgeblendet (Autolive schaltet nicht wieder ein)
 - [x] Geprüft: Unit-Tests 3× je 341/341 (26 neu), echtes Uno „Countdown | Circles“ im echten Regiepult
       (`werkzeuge/test_autolive_mit_echtem_uno.py`) 2× je 23/23, alter Echt-Uno-Test 28/28
-- [ ] Frischer Screenshot fürs README (mit dem Autolive-Schalter) – macht Kevin
+- [x] Frischer Screenshot fürs README (mit dem Autolive-Schalter, als Pre-Alpha markiert)
 
 ### Build 1.3
 - [ ] Lautstärke-Auslöser: Spricht Kevin (Pegel über Schwelle), schaltet OpenRegie auf die Kamera um;
