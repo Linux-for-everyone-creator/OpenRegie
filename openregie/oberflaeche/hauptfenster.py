@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (QGraphicsOpacityEffect, QHBoxLayout, QLabel, QMai
 from .. import einstellungen
 from ..obs.motor import MotorZustand, ObsMotor
 from ..automatik.motor import Automatik
+from ..uno.autolive import Autolive
 from ..obs.quellen import ObsQuellen
 from ..obs.stream import StreamSteuerung
 from ..obs.verbindung import ObsVerbindung, Sendung, Status
@@ -50,12 +51,15 @@ STREAM_STOPP_WARTEN_MS = 15000
 class Hauptfenster(QMainWindow):
     def __init__(self, E, verbindung: ObsVerbindung, vorschau: Vorschau, motor: ObsMotor,
                  uno: UnoVerwaltung, twitch: TwitchKonto, quellen: ObsQuellen | None = None,
-                 automatik: Automatik | None = None, stream: StreamSteuerung | None = None):
+                 automatik: Automatik | None = None, stream: StreamSteuerung | None = None,
+                 autolive: Autolive | None = None):
         super().__init__()
         # Shots/Quellen und Automatik: Motor-Schicht – das Fenster spricht nie direkt mit OBS
         self.quellen = quellen or ObsQuellen(verbindung, E.texte, E.quellen, self)
         self.automatik = automatik or Automatik(E.texte, verbindung, self.quellen, uno, self)
         self.stream = stream or StreamSteuerung(verbindung, E.texte, self)  # Stream starten/beenden
+        # Autolive: ohne Übergabe (Tests) nur im Speicher – merkt sich nichts in Kevins Dateien
+        self.autolive = autolive or Autolive(E.texte, uno, self, merken=False)
         self.E = E
         self.verbindung = verbindung
         self.vorschau = vorschau
@@ -222,6 +226,13 @@ class Hauptfenster(QMainWindow):
 
         # --- Bedienung ------------------------------------------------------
         self.bibliothek.gewaehlt.connect(self._overlay_zeigen)
+        # Autolive: erst „Ausgewählt“ zeigen (oben), dann bei echtem Klick live schalten
+        self.bibliothek.gewaehlt.connect(self.autolive.auswahl_geaendert)
+        self.bibliothek.vom_nutzer_gewaehlt.connect(self.autolive.vom_nutzer_gewaehlt)
+        self.bibliothek.autolive_geklickt.connect(self.autolive.setzen)
+        self.autolive.geaendert.connect(self.bibliothek.autolive_zeigen)
+        self.autolive.meldung.connect(lambda text: self.bibliothek.meldung.zeigen(text, False))
+        self.bibliothek.autolive_zeigen(self.autolive.an)
         self.bibliothek.einrichten_geklickt.connect(lambda: self._einrichtung_zeigen(vom_nutzer=True))
         self.uno_einrichtung.zurueck_geklickt.connect(self._zurueck_zur_auswahl)
         # Wer selbst einfügt oder entfernt, bleibt auf der Seite und sieht die Meldung

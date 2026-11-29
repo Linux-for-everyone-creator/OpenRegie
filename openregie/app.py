@@ -98,6 +98,7 @@ def main() -> int:
     from .oberflaeche.startbild import Startbild
     from .twitch.konto import TwitchKonto
     from .uno.verwaltung import UnoVerwaltung
+    from .uno.autolive import Autolive
 
     try:
         startbild = Startbild(E, SYMBOL)
@@ -114,7 +115,10 @@ def main() -> int:
         obs_overlays = ObsOverlays(E.obs, verbindung, uno)  # Uno-Quellen in OBS anlegen und oben halten
         quellen = ObsQuellen(verbindung, E.texte, E.quellen, uno_namen=lambda: obs_overlays.uno_namen)
         automatik = Automatik(E.texte, verbindung, quellen, uno)  # läuft nur mit aktiver Regel
-        fenster = Hauptfenster(E, verbindung, vorschau, motor, uno, twitch, quellen, automatik)
+        autolive = Autolive(E.texte, uno)  # merkt sich an/aus; beim ersten Start aus
+        autolive.laden()
+        fenster = Hauptfenster(E, verbindung, vorschau, motor, uno, twitch, quellen, automatik,
+                               autolive=autolive)
     except EinstellungsFehler as fehler:
         hinweis("OpenRegie", str(fehler))
         return 1

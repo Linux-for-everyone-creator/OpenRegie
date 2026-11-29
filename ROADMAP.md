@@ -131,6 +131,20 @@ Fehlerbericht: Countdown steht auf 00:00 und lässt sich nicht bedienen.
 - [x] Frischer Screenshot fürs README (mit dem neuen Knopf, als Pre-Alpha markiert)
 - [ ] Ein echter Test-Stream zu Twitch mit dem neuen Knopf durch Kevin
 
+### Build 1.2.4 – Autolive · *fertig (29.11.2026)*
+- [x] Schalter „Autolive“ in der Bibliothek: an = eine angeklickte Grafik geht sofort live, ohne extra
+      „Einblenden“; aus = wie bisher (auswählen, dann „Einblenden“)
+- [x] Beim ersten Start aus; OpenRegie merkt sich an/aus auch nach einem Neustart
+      (`~/.local/share/openregie/merken.json`, kaputte Datei = aus)
+- [x] Gut zu sehen: an = Schalter leuchtet rot („● AUTOLIVE AN“) plus rote Warnzeile darunter
+- [x] Andere Grafiken, die schon live sind, bleiben live
+- [x] Nur ein echter Klick löst aus – nicht die Auswahl, die OpenRegie selbst trifft (Start, „↻“)
+- [x] Grafik noch nicht fertig geladen: geht live, sobald sie bereit ist (höchstens 15 s, dann Hinweis)
+- [x] Von Hand ausgeblendet bleibt ausgeblendet (Autolive schaltet nicht wieder ein)
+- [x] Geprüft: Unit-Tests 3× je 341/341 (26 neu), echtes Uno „Countdown | Circles“ im echten Regiepult
+      (`werkzeuge/test_autolive_mit_echtem_uno.py`) 2× je 23/23, alter Echt-Uno-Test 28/28
+- [ ] Frischer Screenshot fürs README (mit dem Autolive-Schalter) – macht Kevin
+
 ### Build 1.3
 - [ ] Lautstärke-Auslöser: Spricht Kevin (Pegel über Schwelle), schaltet OpenRegie auf die Kamera um;
       Schwellwert einstellbar. Pegelmessung nur, solange so eine Regel aktiv ist.

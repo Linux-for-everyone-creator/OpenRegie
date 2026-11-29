@@ -150,6 +150,10 @@ tally_bereit = "#3FB950"
 tally_aus = "#3A3F4B"
 # Rahmen der ausgewählten Kachel
 kachel_auswahl = "#5B9BFF"
+# Schalter „Autolive“ in der Bibliothek, wenn er AN ist (ab Build 1.2.4)
+autolive_an = "#E5484D"
+autolive_an_text = "#FFFFFF"
+autolive_an_rahmen = "#FFFFFF"
 
 eingabe_hintergrund = "#0B0D10"
 auswahl = "#2D6CDF"
@@ -278,6 +282,17 @@ lampen_ueberschrift = "LAMPEN"
 lampe_live = "Live"
 lampe_bereit = "Bereit"
 lampe_aus = "Aus"
+
+# Autolive (Bibliothek, ab Build 1.2.4)
+knopf_autolive_aus = "☐  Autolive: aus"
+knopf_autolive_an = "●  AUTOLIVE AN"
+autolive_name_aus = "Autolive ist aus. Klicken zum Einschalten."
+autolive_name_an = "Autolive ist an. Klicken zum Ausschalten."
+autolive_hinweis_aus = "Grafik anklicken, dann „Einblenden“."
+autolive_hinweis_an = "Achtung: Ein Klick auf eine Grafik schickt sie sofort live!"
+meldung_autolive_geht_nicht = "Diese Grafik kann OpenRegie nicht live schalten. Autolive hat nichts gemacht."
+meldung_autolive_nicht_bereit = "Die Grafik ist nicht rechtzeitig fertig geladen. Autolive hat sie nicht live geschickt."
+meldung_autolive_merken = "OpenRegie konnte sich nicht merken, ob Autolive an ist. Nach einem Neustart ist es aus."
 
 # Ausgewählt (rechte Spalte)
 ausgewaehlt = "AUSGEWÄHLT"

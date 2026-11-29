@@ -129,6 +129,15 @@ def stylesheet(E) -> str:
     QPushButton#einblenden:disabled, QPushButton#ausblenden:disabled, QPushButton#twitch:disabled {{
         background-color: {f.knopf_aus}; color: {f.knopf_aus_text}; border-color: {f.knopf_aus};
     }}
+    /* Autolive (Bibliothek): an = rot leuchtend, damit nichts aus Versehen live geht */
+    QPushButton#autolive:checked {{
+        background-color: {f.autolive_an}; color: {f.autolive_an_text};
+        border-color: {f.autolive_an_rahmen}; font-weight: 900; letter-spacing: 2px;
+    }}
+    QPushButton#autolive:checked:hover {{ background-color: {f.autolive_an}; border-color: {f.knopf_hover_rahmen}; }}
+    QPushButton#autolive:checked:focus {{ border-color: {f.knopf_fokus_rahmen}; }}
+    QLabel#autolive_hinweis {{ color: {f.text_gedimmt}; font-size: {g.schrift_klein}px; }}
+    QLabel#autolive_hinweis[an="true"] {{ color: {f.autolive_an}; font-weight: 700; }}
     /* Knopf „Stream starten“ / „Stream beenden“ (Kopfleiste) – „Verbinde …“/„Stoppe …“ gesperrt, aber farbig */
     /* immer gleich breit – sonst rutschen die Knöpfe beim Umschalten unter dem Zeiger weg */
     QPushButton#stream_starten, QPushButton#stream_beenden, QPushButton#stream_wartet {{

@@ -1,11 +1,13 @@
 # OpenRegie – Profi-Regie für alle. Einfach live.
 
 > [!WARNING]
-> **Pre-Alpha (Build 1.2.3).** OpenRegie ist in früher Entwicklung. Funktionen ändern sich,
+> **Pre-Alpha (Build 1.2.4).** OpenRegie ist in früher Entwicklung. Funktionen ändern sich,
 > Fehler sind wahrscheinlich. Bitte noch **nicht** für wichtige Livestreams verwenden.
+> Jeder Build wird vor dem Hochladen gründlich getestet – auch mit echtem OBS und echtem Overlays.uno.
 >
-> **Pre-alpha (build 1.2.3).** OpenRegie is in early development. Features will change and
+> **Pre-alpha (build 1.2.4).** OpenRegie is in early development. Features will change and
 > bugs are likely. Please do **not** rely on it for important live streams yet.
+> Every build is tested thoroughly before it is uploaded – including with real OBS and real Overlays.uno.
 
 🇩🇪 [Deutsch](#deutsch) · 🇬🇧 [English](#english)
 
@@ -26,6 +28,7 @@ zum Beispiel mit Joystick, Maus oder nur der Tastatur.
 - **Stream starten und beenden** mit einem großen Knopf oben neben „ON AIR“ (Beenden mit Nachfrage).
   Das rote ON-AIR-Licht leuchtet nur, wenn du wirklich live bist.
 - **Overlays.uno** liefert alle Grafiken: ein- und ausblenden, Texte ändern, Countdown steuern.
+  Mit **Autolive** geht eine angeklickte Grafik sofort live (der Schalter leuchtet dann rot).
 - **Twitch**: Den Streamtitel direkt aus OpenRegie ändern.
 - **Shots** (wie bei Wirecast): alle Szenen als große Kacheln mit Vorschaubild, ein Klick schaltet live.
   Neue Shots mit Zweck und Layout anlegen (z. B. Reactions: Video groß, Kamera klein) – ohne OBS zu öffnen.
@@ -97,6 +100,7 @@ Einfach auf **„Mit Twitch anmelden“** klicken und den angezeigten Code auf d
   `python3 werkzeuge/test_stream_mit_echtem_obs.py`
 - Test mit echtem Uno: `cp daten/geheim.beispiel.toml daten/geheim.toml`, eigene Adresse eintragen,
   dann `python3 werkzeuge/test_mit_echtem_uno.py --ja-schalten` (blendet kurz ein!).
+  Autolive im echten Regiepult: `python3 werkzeuge/test_autolive_mit_echtem_uno.py --ja-schalten`.
   `daten/geheim.toml` wird von Git ignoriert. Bitte **niemals** echte Zugangsdaten committen.
 
 ### Entwicklung mit Claude Code & Mithilfe
@@ -121,6 +125,7 @@ when using a joystick, a mouse or only the keyboard.
 - **Start and stop the stream** with one big button next to "ON AIR" (stopping asks first).
   The red ON AIR light only shines when you are really live.
 - **Overlays.uno** provides all graphics: show and hide overlays, edit texts, control countdowns.
+  With **Autolive** a graphic goes on air as soon as you click it (the switch then glows red).
 - **Twitch**: change your stream title right from OpenRegie.
 - **Shots** (like Wirecast): every scene as a big tile with a preview, one click puts it on air.
   Create new shots by purpose and layout (e.g. reactions: video large, camera small) – without opening OBS.

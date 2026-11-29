@@ -318,6 +318,8 @@ class Bibliothek(QWidget):
     """Linke Spalte: Überschrift mit [↻] [+], Kacheln in zwei Spalten, Lampen-Erklärung."""
 
     gewaehlt = Signal(str)  # Schlüssel des Overlays ("" = keins)
+    vom_nutzer_gewaehlt = Signal(str)  # nur bei einem echten Klick auf eine Kachel (für Autolive)
+    autolive_geklickt = Signal(bool)  # Schalter „Autolive“ an/aus
     einrichten_geklickt = Signal()
 
     SPALTEN = 2
@@ -358,6 +360,16 @@ class Bibliothek(QWidget):
         lay.addWidget(self.leer)
         self.meldung = meldung()
         lay.addWidget(self.meldung)
+
+        # Autolive (ab Build 1.2.4): an = Klick auf eine Kachel schickt sie sofort live
+        self.autolive = knopf(t.knopf_autolive_aus, "autolive")
+        self.autolive.setCheckable(True)
+        self.autolive.clicked.connect(self.autolive_geklickt)
+        lay.addWidget(self.autolive)
+        self.autolive_hinweis = beschriftung("", "autolive_hinweis")
+        self.autolive_hinweis.setWordWrap(True)
+        lay.addWidget(self.autolive_hinweis)
+        self.autolive_zeigen(False)
 
         # Lampen-Erklärung wie im Entwurf
         linie = QFrame()
@@ -403,7 +415,7 @@ class Bibliothek(QWidget):
             k = self.kacheln.get(schluessel)
             if k is None:
                 k = OverlayKachel(self.E, overlay)
-                k.clicked.connect(lambda _=False, s=schluessel: self.waehlen(s))
+                k.clicked.connect(lambda _=False, s=schluessel: self._geklickt(s))
                 self._gruppe.addButton(k)
                 self.kacheln[schluessel] = k
                 if overlay.vorschaubild:
@@ -425,6 +437,22 @@ class Bibliothek(QWidget):
         k.setChecked(True)
         self.gewaehlter = schluessel
         self.gewaehlt.emit(schluessel)
+
+    def _geklickt(self, schluessel: str) -> None:
+        self.waehlen(schluessel)
+        if self.gewaehlter == schluessel:
+            self.vom_nutzer_gewaehlt.emit(schluessel)
+
+    def autolive_zeigen(self, an: bool) -> None:
+        """Schalter so zeigen, wie Autolive gerade steht (an = rot leuchtend)."""
+        t = self.E.texte
+        self.autolive.setChecked(an)
+        self.autolive.setText(t.knopf_autolive_an if an else t.knopf_autolive_aus)
+        self.autolive.setAccessibleName(t.autolive_name_an if an else t.autolive_name_aus)
+        self.autolive.setToolTip(t.autolive_hinweis_an if an else t.autolive_hinweis_aus)
+        self.autolive_hinweis.setText(t.autolive_hinweis_an if an else t.autolive_hinweis_aus)
+        self.autolive_hinweis.setProperty("an", an)
+        _neu_zeichnen(self.autolive_hinweis, "autolive_hinweis")
 
     def auswahl_aufheben(self) -> None:
         self._gruppe.setExclusive(False)

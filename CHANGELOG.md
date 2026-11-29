@@ -2,6 +2,40 @@
 
 Hier steht, was sich in jedem Build geändert hat. Neueste Einträge oben.
 
+## Build 1.2.4 – Autolive · 29.11.2026
+
+**Kurz gesagt:** Neu in der Bibliothek ist ein großer Schalter **„Autolive“**. Ist er an, geht eine Grafik
+sofort live, wenn du sie anklickst. Den Umweg über „Einblenden“ brauchst du dann nicht mehr. Ist er aus,
+bleibt alles wie gewohnt: erst auswählen, dann „Einblenden“.
+
+**So funktioniert's**
+- **Beim ersten Start ist Autolive aus.** Danach merkt sich OpenRegie, wie du es zuletzt eingestellt
+  hast, auch über einen Neustart hinweg.
+- **Man sieht sofort, ob es an ist:** Der Schalter leuchtet dann rot mit **„● AUTOLIVE AN“**, und
+  darunter steht in Rot „Achtung: Ein Klick auf eine Grafik schickt sie sofort live!“. Ist er aus, steht
+  da ganz ruhig „☐ Autolive: aus“.
+- **Was schon live ist, bleibt live.** Klickst du eine zweite Grafik an, geht die erste deswegen nicht aus.
+- **Nur dein Klick zählt.** OpenRegie wählt auch mal selbst eine Grafik aus, zum Beispiel beim Start oder
+  nach „↻ Liste neu laden“. Dabei geht nichts live, auch wenn Autolive an ist.
+- **Ausblenden bleibt ausblenden.** Blendest du eine Grafik aus, schaltet Autolive sie nicht heimlich
+  wieder ein. Erst wenn du sie wieder anklickst, geht sie live.
+- **Ist die Grafik noch am Laden** (z. B. direkt nach dem Start), wartet Autolive kurz und schickt sie
+  live, sobald sie bereit ist. Dauert es länger als 15 Sekunden, lässt Autolive es lieber sein und sagt
+  Bescheid. Schaltest du Autolive inzwischen aus oder klickst etwas anderes an, passiert auch nichts.
+- Countdown, Einblenden/Ausblenden, „Stream starten“ und „Was möchtest du tun“ funktionieren wie vorher.
+
+**Geprüft**
+- Alle Unit-Tests: **341 von 341**, dreimal hintereinander. 26 davon sind neu für Autolive, unter anderem:
+  an/aus, rot zu sehen, andere bleiben live, schon live → nichts schicken, Start-Auswahl löst nicht
+  aus, von Hand ausgeblendet bleibt aus, Grafik lädt noch, zu langsam, schnell hintereinander, Uno-Fehler,
+  Oberfläche bleibt flüssig, Merken (auch mit kaputter Datei).
+- **Echtes Overlays.uno** („Countdown | Circles“) im echten Regiepult-Fenster, bedient per Klick
+  (`werkzeuge/test_autolive_mit_echtem_uno.py`): **23 von 23**, zweimal. Dazu kommen Start, Pause und Zurück
+  des Countdowns mit Autolive an. Danach war alles wieder ausgeblendet und auf 1:30:00.
+- Der bisherige Echt-Uno-Test: weiter **28 von 28**.
+- Gut zu wissen: Laufen die Echt-Tests direkt hintereinander, bremst Overlays.uno kurz („zu viele
+  Anfragen“). Nach ein, zwei Minuten Pause geht's wieder. Im normalen Betrieb passiert das nicht.
+
 ## Build 1.2.3 – Live gehen mit einem Klick · 27.11.2026
 
 **Kurz gesagt:** Oben neben „ON AIR“ sitzt jetzt ein großer grüner Knopf **„▶ Stream starten“**. Ein Klick,
